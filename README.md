@@ -2,11 +2,13 @@
 
 Projeto de análise comercial que demonstra um fluxo completo de dados, desde o tratamento da base com Python até a construção de um dashboard interativo no Power BI.
 
-![Python](https://img.shields.io/badge/Python-3.x-blue)
-![Pandas](https://img.shields.io/badge/Pandas-ETL-blue)
-![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
+[![CI](https://github.com/pedrombz/analise-vendas-power-bi/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrombz/analise-vendas-power-bi/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-ETL-150458?logo=pandas&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
 ![DAX](https://img.shields.io/badge/DAX-Medidas-orange)
-![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
+[![Security](https://img.shields.io/badge/Security-SECURITY.md-0EA5E9.svg)](SECURITY.md)
 
 ## Problema de negócio
 
@@ -116,49 +118,61 @@ O script `src/tratamento.py` realiza:
 
 ```text
 analise-vendas-power-bi/
+├── .github/
+│   ├── workflows/ci.yml        # CI automatizado (Ruff + Pytest + Smoke Test ETL)
+│   └── dependabot.yml          # Monitoramento semanal de vulnerabilidades
 ├── dashboard/
-│   └── dashboard_vendas.pbix
+│   └── Dashboard-vendas.pbix
 ├── data/
-│   ├── base_vendas_ficticia.xlsx
-│   └── base_vendas_tratada.xlsx
+│   ├── raw/
+│   │   └── base_vendas_ficticia.xlsx
+│   └── processed/
+│       └── base_vendas_tratada.xlsx
 ├── images/
 │   ├── dashboard_pagina_1.png
 │   ├── dashboard_pagina_2.png
 │   └── dashboard_pagina_3.png
 ├── src/
-│   └── tratamento.py
+│   └── tratamento.py           # ETL modular com validação e proteção contra Formula Injection
+├── tests/
+│   └── test_tratamento.py      # Testes unitários e de integração (pytest)
 ├── .gitignore
+├── LICENSE
+├── SECURITY.md
+├── pyproject.toml
 ├── README.md
 └── requirements.txt
 ```
 
 ## Como executar
 
-### 1. Clone o repositório
+### 1. Clone e instale as dependências
 
 ```bash
 git clone https://github.com/pedrombz/analise-vendas-power-bi.git
-```
-
-### 2. Entre na pasta do projeto
-
-```bash
 cd analise-vendas-power-bi
-```
-
-### 3. Instale as dependências
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Execute o tratamento
+### 2. Execute o pipeline ETL
 
 ```bash
 python src/tratamento.py
+# Ou passando caminhos customizados:
+python src/tratamento.py --entrada data/raw/base_vendas_ficticia.xlsx --saida data/processed/base_vendas_tratada.xlsx
 ```
 
-A base tratada será gerada dentro da pasta `data`.
+A base tratada será exportada em `data/processed/base_vendas_tratada.xlsx` pronta para atualização no Power BI.
+
+### 3. Testes e qualidade de código
+
+```bash
+pip install pytest ruff
+ruff check src tests
+pytest -v
+```
+
+Veja também [`SECURITY.md`](SECURITY.md) para detalhes sobre dados fictícios (LGPD) e proteção contra *Excel Formula Injection*.
 
 ## Principais aprendizados
 
